@@ -47,6 +47,42 @@ python desktop.py
 
 This opens a native window on macOS and Windows via `pywebview`, while the FastAPI backend runs locally in the same process.
 
+## Build A Release Package
+
+Build a desktop artifact for GitHub Releases from the project root:
+
+```bash
+cd backend
+source .venv312/bin/activate
+pip install -r requirements.txt
+cd ..
+python scripts/build_release.py --version 0.1.0
+```
+
+To bake the update-check URL into the app:
+
+```bash
+python scripts/build_release.py \
+  --version 0.1.0 \
+  --update-manifest-url https://raw.githubusercontent.com/Cuzooooo/Local-Data-Toolbench/main/update-manifest.json
+```
+
+The script:
+
+1. Runs `npm run build` in `frontend` with `VITE_APP_VERSION`.
+2. Runs PyInstaller with `packaging/local_data_toolbench.spec`.
+3. Writes release artifacts under `release/`.
+
+On macOS, it creates a `.zip` and also tries to create a `.dmg` when `hdiutil` is available. Upload the generated file from `release/` to a GitHub Release. Users should download from the Releases page, not from `Code -> Download ZIP`, because that button downloads source code.
+
+Recommended release asset names:
+
+```text
+Local-Data-Toolbench-0.1.0-macOS-arm64.dmg
+Local-Data-Toolbench-0.1.0-macOS-arm64.zip
+Local-Data-Toolbench-0.1.0-Windows-x64.zip
+```
+
 ## Update Notifications
 
 The frontend can check a remote JSON manifest on startup and show an update dialog when a newer version is available.
@@ -65,7 +101,7 @@ Manifest format:
 {
   "version": "0.1.1",
   "notes": ["Fix export issues.", "Improve cleaning speed."],
-  "download_url": "https://example.com/downloads/local-data-toolbench-0.1.1.dmg"
+  "download_url": "https://github.com/Cuzooooo/Local-Data-Toolbench/releases/download/v0.1.1/Local-Data-Toolbench-0.1.1-macOS-arm64.dmg"
 }
 ```
 

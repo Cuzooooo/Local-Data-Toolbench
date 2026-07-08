@@ -8,6 +8,9 @@ frontend/dist/
 frontend/.vite/
 frontend/*.tsbuildinfo
 frontend/vite.config.d.ts
+build/
+dist/
+release/
 __pycache__/
 .pytest_cache/
 outputs/
