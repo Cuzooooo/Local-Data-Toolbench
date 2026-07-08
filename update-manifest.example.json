@@ -1,0 +1,8 @@
+{
+  "version": "0.1.1",
+  "notes": [
+    "Fix export issues.",
+    "Improve cleaning speed."
+  ],
+  "download_url": "https://example.com/downloads/local-data-toolbench-0.1.1.dmg"
+}
